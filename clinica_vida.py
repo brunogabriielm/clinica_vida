@@ -1,6 +1,6 @@
 # EXERCÍCIO 01 — Calcular o IMC do paciente
 
-def calcular_imc(peso_kg, altura_m):
+def calcular_imc(peso_kg: float, altura_m: float) -> float:
     if peso_kg <= 0 or altura_m <= 0:
         return -1.0
 
@@ -10,18 +10,18 @@ def calcular_imc(peso_kg, altura_m):
 
 # EXERCÍCIO 02 — Classificar IMC e verificar risco
 
-def classificar_imc(imc, verificar_risco=True):
+def classificar_imc(imc: float, verificar_risco: bool = True) -> tuple:
     if imc < 18.5:
         classificacao = "Abaixo do peso"
     elif imc < 25.0:
-        classificacao = "Peso normal ✅"
+        classificacao = "Peso normal"
     elif imc < 30.0:
-        classificacao = "Sobrepeso ⚠️"
+        classificacao = "Sobrepeso"
     else:
-        classificacao = "Obesidade ❌"
+        classificacao = "Obesidade"
 
     if verificar_risco and imc >= 30.0:
-        alerta = "Risco cardiovascular elevado 🚨"
+        alerta = "Risco cardiovascular elevado"
     else:
         alerta = ""
 
@@ -30,12 +30,12 @@ def classificar_imc(imc, verificar_risco=True):
 
 # EXERCÍCIO 03 — Emitir a ficha de triagem do paciente
 
-def emitir_ficha(nome, idade, peso, altura):
+def emitir_ficha(nome: str, idade: int, peso: float, altura: float) -> None:
     imc = calcular_imc(peso, altura)
     classificacao, alerta = classificar_imc(imc)
 
     print("=" * 36)
-    print("   🏥 CLÍNICA VIDA+ — TRIAGEM")
+    print("   CLÍNICA VIDA+ — TRIAGEM")
     print("=" * 36)
     print(f"Paciente : {nome}")
     print(f"Idade    : {idade} anos")
@@ -53,21 +53,21 @@ def emitir_ficha(nome, idade, peso, altura):
 
 # EXERCÍCIO 04 — Relatório diário da clínica
 
-def calcular_imc_medio(lista_imcs):
+def calcular_imc_medio(lista_imcs: list) -> float:
     if len(lista_imcs) == 0:
         return 0.0
     media = sum(lista_imcs) / len(lista_imcs)
     return round(media, 1)
 
 
-def contar_classificacoes(lista_imcs):
+def contar_classificacoes(lista_imcs: list) -> tuple:
     abaixo = 0
     normal = 0
     sobrepeso = 0
     obesidade = 0
 
     for imc in lista_imcs:
-        classificacao, _ = classificar_imc(imc, False)
+        classificacao, _ = classificar_imc(imc, verificar_risco=False)
         if classificacao.startswith("Abaixo do peso"):
             abaixo += 1
         elif classificacao.startswith("Peso normal"):
@@ -80,11 +80,11 @@ def contar_classificacoes(lista_imcs):
     return abaixo, normal, sobrepeso, obesidade
 
 
-def relatorio_diario_clinica(nome_unidade, lista_imcs):
-    titulo = f"📊 RELATÓRIO — TURNO: {nome_unidade.upper()}"
+def relatorio_diario_clinica(nome_unidade: str, lista_imcs: list) -> None:
+    titulo = f"RELATÓRIO — TURNO: {nome_unidade.upper()}"
 
     print("╔" + "═" * 34 + "╗")
-    print(f"║  {titulo:<31}║")
+    print(f"║  {titulo:<32}║")
     print("╠" + "═" * 34 + "╣")
 
     if len(lista_imcs) == 0:
@@ -106,34 +106,35 @@ def relatorio_diario_clinica(nome_unidade, lista_imcs):
 
 # EXERCÍCIO 05 — Sistema de priorização de atendimento
 
-def verificar_pressao(sistolica, diastolica):
+def verificar_pressao(sistolica: int, diastolica: int) -> str:
     if sistolica >= 180 or diastolica >= 120:
-        return "Crise Hipertensiva 🚨"
+        return "Crise Hipertensiva"
     elif sistolica >= 140 or diastolica >= 90:
-        return "Hipertensão ⚠️"
+        return "Hipertensão"
     elif sistolica >= 130 or diastolica >= 80:
         return "Pressão Elevada"
-    else:
-        return "Normal ✅"
-
-
-def definir_prioridade(classif_imc, classificar_pressao):
-    if classificar_pressao.startswith("Crise Hipertensiva"):
-        return "URGENTE 🚨"
-    elif classif_imc.startswith("Obesidade") or classificar_pressao.startswith("Hipertensão"):
-        return "Prioritário ⚠️"
     else:
         return "Normal"
 
 
-def emitir_ficha_completa(nome, idade, peso, altura, sistolica, diastolica):
+def definir_prioridade(classif_imc: str, classificar_pressao: str) -> str:
+    if classificar_pressao.startswith("Crise Hipertensiva"):
+        return "URGENTE"
+    elif classif_imc.startswith("Obesidade") or classificar_pressao.startswith("Hipertensão"):
+        return "Prioritário"
+    else:
+        return "Normal"
+
+
+def emitir_ficha_completa(nome: str, idade: int, peso: float, altura: float,
+                          sistolica: int, diastolica: int) -> None:
     imc = calcular_imc(peso, altura)
     classif_imc, alerta = classificar_imc(imc)
     classificar_pressao = verificar_pressao(sistolica, diastolica)
     prioridade = definir_prioridade(classif_imc, classificar_pressao)
 
     print("=" * 36)
-    print("  🏥 CLÍNICA VIDA+ — FICHA COMPLETA")
+    print("  CLÍNICA VIDA+ — FICHA COMPLETA")
     print("=" * 36)
     print(f"Paciente   : {nome}")
     print(f"Idade      : {idade} anos")
@@ -146,74 +147,55 @@ def emitir_ficha_completa(nome, idade, peso, altura, sistolica, diastolica):
     print("=" * 36)
 
 
-# LEITURA DOS DADOS — o usuário digita os valores no terminal
+if __name__ == "__main__":
+    print("\n----- EXERCÍCIO 01 -----\n")
+    imc = calcular_imc(70, 1.75)
+    print(f"IMC: {imc}")
 
-def ler_numero(mensagem):
-    # Aceita vírgula ou ponto (1,75 ou 1.75)
-    texto = input(mensagem).replace(",", ".")
-    return float(texto)
+    imc2 = calcular_imc(95, 1.70)
+    print(f"IMC: {imc2}")
 
+    invalido = calcular_imc(-5, 1.70)
+    print(f"IMC: {invalido}")
 
-def ler_inteiro(mensagem):
-    return int(input(mensagem))
+    print("\n----- EXERCÍCIO 02 -----\n")
+    classif, alerta = classificar_imc(22.9)
+    print(f"{classif} {alerta}")
 
+    classif2, alerta2 = classificar_imc(32.9)
+    print(f"{classif2} {alerta2}")
 
-# MENU PRINCIPAL
+    classif3, alerta3 = classificar_imc(27.3, verificar_risco=False)
+    print(f"{classif3} {alerta3}")
 
-while True:
-    print("\n========= CLÍNICA VIDA+ =========")
-    print("1 - Calcular IMC")
-    print("2 - Classificar um IMC")
-    print("3 - Emitir ficha de triagem")
-    print("4 - Relatório do turno")
-    print("5 - Ficha completa (IMC + pressão)")
-    print("0 - Sair")
-    opcao = input("Escolha uma opção: ")
+    print("\n----- EXERCÍCIO 03 -----\n")
+    emitir_ficha("Maria Souza", 34, 70, 1.75)
+    print()
+    emitir_ficha("João Pedro", 45, 95, 1.70)
 
-    if opcao == "1":
-        peso = ler_numero("Peso (kg): ")
-        altura = ler_numero("Altura (m): ")
-        imc = calcular_imc(peso, altura)
-        if imc == -1.0:
-            print("Dados inválidos!")
-        else:
-            print(f"IMC: {imc}")
+    print("\n----- EXERCÍCIO 04 -----\n")
+    imcs_manha = [22.9, 32.9, 19.5, 27.3, 24.0, 35.1, 21.0]
+    relatorio_diario_clinica("Manhã", imcs_manha)
 
-    elif opcao == "2":
-        imc = ler_numero("Digite o IMC: ")
-        classificacao, alerta = classificar_imc(imc)
-        print(f"{classificacao} {alerta}")
+    print()
 
-    elif opcao == "3":
-        nome = input("Nome do paciente: ")
-        idade = ler_inteiro("Idade: ")
-        peso = ler_numero("Peso (kg): ")
-        altura = ler_numero("Altura (m): ")
-        emitir_ficha(nome, idade, peso, altura)
+    relatorio_diario_clinica("Tarde", [])
 
-    elif opcao == "4":
-        turno = input("Nome do turno (ex: Manhã): ")
-        lista_imcs = []
-        print("Digite os IMCs um por vez. Aperte Enter vazio para terminar.")
-        while True:
-            texto = input(f"IMC do paciente {len(lista_imcs) + 1}: ")
-            if texto == "":
-                break
-            lista_imcs.append(float(texto.replace(",", ".")))
-        relatorio_diario_clinica(turno, lista_imcs)
-
-    elif opcao == "5":
-        nome = input("Nome do paciente: ")
-        idade = ler_inteiro("Idade: ")
-        peso = ler_numero("Peso (kg): ")
-        altura = ler_numero("Altura (m): ")
-        sistolica = ler_inteiro("Pressão sistólica (a maior, ex: 120): ")
-        diastolica = ler_inteiro("Pressão diastólica (a menor, ex: 80): ")
-        emitir_ficha_completa(nome, idade, peso, altura, sistolica, diastolica)
-
-    elif opcao == "0":
-        print("Até logo!")
-        break
-
-    else:
-        print("Opção inválida, tente de novo.")
+    print("\n----- EXERCÍCIO 05 -----\n")
+    emitir_ficha_completa(
+        nome="Carlos Andrade",
+        idade=58,
+        peso=95,
+        altura=1.70,
+        sistolica=185,
+        diastolica=110
+    )
+    print()
+    emitir_ficha_completa(
+        nome="Beatriz Lima",
+        idade=29,
+        peso=60,
+        altura=1.65,
+        sistolica=118,
+        diastolica=76
+    )
